@@ -1,3 +1,13 @@
+# Datenwidget V1.4.10 – Änderungsprotokoll
+
+Basis: V1.4.9 (bleibt liegen).
+
+- Update-Installation mit Auswahl: **„Ersetzen mit Sicherung“** überschreibt das laufende Skript (das Widget bleibt zugewiesen) und legt vorher „<Skriptname> (Sicherung V…)“ an. Die Sicherung wird geprüft, bevor ersetzt wird; eine vorhandene Sicherung wird nie überschrieben. Schlägt das Ersetzen fehl, wird die alte Fassung zurückgeschrieben.
+- „Als Kopie installieren“ bleibt als zweite Möglichkeit.
+- Hinweis: Wirkt ab V1.4.10. Der Updater in V1.4.8/V1.4.9 kennt nur die Kopie.
+- Geprüft: `tests/verify-v1410.cjs` (Ersetzen, zweite Sicherung, Kopie, falsche Prüfsumme schreibt nichts) plus alle früheren Prüfungen. Ergebnis: PASS.
+- iPhone-Test: Ersetzen im iCloud-Ordner von Scriptable, danach Neustart des Skripts.
+
 # Datenwidget V1.4.9 – Änderungsprotokoll
 
 Basis: V1.4.8 (bleibt unverändert liegen).
