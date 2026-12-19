@@ -1,3 +1,20 @@
+# Datenwidget V1.4.9 – Änderungsprotokoll
+
+Basis: V1.4.8 (bleibt unverändert liegen).
+
+## Homescreen-Aktualisierung
+- **Tippen aufs Widget aktualisiert direkt.** Bei gültiger 1&1-Sitzung kommt kein Login-Fenster, nur eine Meldung mit dem neuen Wert. Ein Login-Fenster öffnet sich nur, wenn die Sitzung fehlt oder abgelaufen ist.
+- **1&1-Stand:** Die Zeitangabe „Stand: …“ von der 1&1-Verbrauchsseite wird übernommen. Das Widget zeigt „Stand 17.12., 17:24 · Abruf 21:48“ (im kleinen Dual-Widget nur den 1&1-Stand).
+- **Hinweis nach jedem Abruf in der App:** Den Zeitpunkt, zu dem das Homescreen-Widget neu gezeichnet wird, bestimmt iOS. Sofort neu zeichnen: Widget gedrückt halten › „Widget bearbeiten“ › schließen.
+- Grenze (iOS/Scriptable): Ein Skript kann iOS nicht zwingen, das Homescreen-Widget sofort neu zu zeichnen.
+
+## Geprüft (lokal, Node 22 mit Scriptable-Mocks)
+- `tests/verify-v149.cjs`: alle Prüfungen aus V1.4.7/V1.4.8 sowie 1&1-Stand (gültig, ungültiges Datum, zu alt), Tipp-URL, Abruf per Tippen ohne Login-Fenster, Hinweistext. Ergebnis: PASS.
+
+## Braucht einen iPhone-Test
+- Öffnet das Tippen aufs Widget Scriptable mit `action=refresh` und kommt danach die Meldung?
+- Wird „Stand“ auf der echten 1&1-Seite erkannt?
+
 # Datenwidget V1.4.8 – Änderungsprotokoll
 
 Basis: `1und1 Widget-V1.4.7.js` (unverändert). Einstellungen, Caches (`DatenWidget147`) und Keychain-Einträge werden weiterverwendet.

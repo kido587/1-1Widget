@@ -3,10 +3,10 @@
 iOS-Datenverbrauchswidget für Scriptable (1&1, PremiumSIM, ALDI TALK, Telekom, congstar).
 
 ## Dateien
-- `datenwidget-1.4.8.js` – aktuelle Version, in Scriptable als Skript anlegen.
+- `datenwidget-1.4.9.js` – aktuelle Version (ältere Versionen bleiben liegen), in Scriptable als Skript anlegen.
 - `datenwidget.json` – Update-Manifest (`version`, `file`, `sha256`), das das Skript prüft.
 - `tools/make-manifest.cjs` – erzeugt das Manifest für eine neue Version.
-- `tests/verify-v148.cjs` – lokale Prüfung mit nachgebauten Scriptable-APIs (`node tests/verify-v148.cjs`).
+- `tests/verify-v149.cjs` – lokale Prüfung mit nachgebauten Scriptable-APIs (`node tests/verify-v149.cjs`).
 - `CHANGELOG.md` – Änderungen und offene iPhone-Tests.
 
 ## Neue Version veröffentlichen
