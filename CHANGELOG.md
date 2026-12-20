@@ -1,3 +1,32 @@
+# Datenwidget V1.4.13 (20.12.2026)
+
+Basis: V1.4.12 (Script-Hub-Fassung, bleibt unverändert daneben). Wunsch: Rückmeldung, wenn der Datenabruf nicht mehr funktioniert.
+
+## Änderungen
+- **iOS-Mitteilung bei Störung**, einmal pro Störung, Tippen öffnet direkt den Abruf bzw. die Anmeldung:
+  - 1&1-Sitzung abgelaufen, Anmeldung fehlgeschlagen, fremdes Kundenkonto erkannt
+  - seit 6 Std. kein erfolgreicher Abruf (Sollwert `STALE_MS`), z. B. bei wiederholten Netzwerkfehlern
+- **Mitteilung „Datenabruf funktioniert wieder“** nach dem ersten Erfolg, mit aktuellem Wert.
+- **Rote Warnzeile im Widget** („1&1-Sitzung abgelaufen · Letzter Abruf 19.12., 22:11“) statt der gelben Fehlerzeile.
+- **Status im App-Menü**: ⚠️-Zeile je gestörter SIM.
+- **Schalter je SIM**: SIM einrichten › „Mitteilungen bei Abrufproblemen: an/aus“ (Standard an).
+- Gilt nur für automatisch abrufende Profile (1&1 mit Hintergrundabruf, PremiumSIM). ALDI TALK/Telekom/congstar sind manuell und lösen keine Meldung aus.
+- Mitteilungen enthalten keine Rufnummer, keine Kundennummer, keine Zugangsdaten.
+
+## Annahmen
+- Scriptable darf Mitteilungen senden (iOS-Einstellungen › Scriptable › Mitteilungen). Die Erlaubnis fragt iOS beim ersten Senden aus der App ab, nicht aus dem Widget.
+- Die 6-Std.-Meldung setzt voraus, dass iOS das Widget überhaupt ausführt. Läuft das Widget gar nicht, kann es auch nichts melden.
+
+## Geprüft (lokal, Node 22 mit Scriptable-Mocks)
+- `tests/verify-v1413.cjs`: Mitteilung bei Sitzungsablauf (genau einmal, mit Tipp-Link, ohne Rufnummer), keine Wiederholung bei Sperre, „funktioniert wieder“, 6-Std.-Grenze, Schalter aus, Status im Menü, plus alle früheren Prüfungen (außer GitHub-Updater, im Hub-Betrieb abgeschaltet). Ergebnis: PASS.
+
+## Braucht einen iPhone-Test
+- Kommt die Mitteilung aus dem Widget heraus an, und öffnet Tippen den Abruf?
+- Script Hub: V1.4.13 im Kanal Beta hochladen, nach Test „Als stabil“.
+
+## Rückweg
+V1.4.12 liegt unverändert daneben; im Hub ältere Version „Als stabil“ setzen.
+
 # Datenwidget V1.4.11 – Änderungsprotokoll
 
 Basis: V1.4.10 (bleibt liegen). Anlass: Am Morgen meldete das Widget „Sitzung abgelaufen“.
