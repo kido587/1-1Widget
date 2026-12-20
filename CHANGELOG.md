@@ -1,3 +1,12 @@
+# Datenwidget V1.4.11 – Änderungsprotokoll
+
+Basis: V1.4.10 (bleibt liegen). Anlass: Am Morgen meldete das Widget „Sitzung abgelaufen“.
+
+- **Diagnose:** Jeder 1&1-Hintergrundabruf hält fest: Zeitpunkt, Widget oder App, Ergebnis, Ladezeit, Domain, Login-Feld ja/nein, Verbrauchstext ja/nein. Anzeige: SIM einrichten › „1&1-Sitzung: Status“. Keine Seiteninhalte, keine URL-Parameter, keine Cookies.
+- **Login-Erkennung entschärft:** „Sitzung abgelaufen“ (mit Sperre) nur noch bei Passwortfeld oder Login-Domain. Bleibt die Seite auf control-center.1und1.de ohne Verbrauchstext (zu langsam), gilt das als Netzwerkfehler mit Wiederholung nach Backoff.
+- Geprüft: `tests/verify-v1411.cjs` plus alle früheren Prüfungen. Ergebnis: PASS.
+- iPhone-Test: Diagnosezeile nach dem nächsten Hintergrundabruf ablesen.
+
 # Datenwidget V1.4.10 – Änderungsprotokoll
 
 Basis: V1.4.9 (bleibt liegen).
